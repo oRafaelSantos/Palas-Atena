@@ -9,9 +9,18 @@
  *   referencias: lista de textos
  *   relacionados: referências "colecao:slug" (ex.: "filosofo:platao", "escola:estoicismo")
  *
- * Os textos aceitam apenas <i> (títulos de obras) e <b> (destaques), pois são
- * inseridos como HTML. Para adicionar um pensador, copie um bloco abaixo e crie
- * o HTML correspondente em pages/filosofos/ (veja o README).
+ * Os textos são inseridos na página como HTML (o renderizador não filtra nada), por isso
+ * este arquivo só deve conter texto escrito por nós e apenas estas etiquetas:
+ *   <i>  títulos de obras e termos gregos ou latinos transliterados
+ *   <b>  destaques e abertura de parágrafos
+ *   <a>  links internos para outros verbetes, com o destino do href entre aspas simples e
+ *        caminho relativo a pages/filosofos/ (ex.: platao.html, ../escolas/estoicismo.html)
+ * Padrão tipográfico: ficam em itálico os títulos de livros e diálogos e os termos
+ * transliterados (elenchus, aporia, daimonion, epistēmē, doxa, thymos), em qualquer posição,
+ * inclusive nos títulos de item. Nomes próprios, nomes de escolas e conceitos em português
+ * (maiêutica, ironia socrática) ficam sem itálico, e títulos de artigos vão entre aspas.
+ * Para adicionar um pensador, copie um bloco abaixo e crie o HTML correspondente
+ * em pages/filosofos/ (veja o README).
  */
 (function (ns) {
   "use strict";
@@ -58,10 +67,10 @@
           id: "conceitos",
           titulo: "Conceitos fundamentais",
           itens: [
-            { termo: "Elenchus", texto: "Refutação: teste de uma tese pela coerência com outras crenças do interlocutor. Os estudiosos discutem como esse método pode levar à verdade, e não apenas revelar inconsistências." },
+            { termo: "<i>Elenchus</i>", texto: "Refutação: teste de uma tese pela coerência com outras crenças do interlocutor. Os estudiosos discutem como esse método pode levar à verdade, e não apenas revelar inconsistências." },
             { termo: "Ironia socrática", texto: "Sócrates finge ignorar para fazer o outro explicar-se, mas também é sincero ao dizer que não sabe. Para Gregory Vlastos, trata-se de uma “ironia complexa”, em que se diz uma coisa num sentido e outra noutro." },
-            { termo: "Maiêutica", texto: "A imagem de Sócrates como parteira de ideias, que ajuda os outros a dar à luz seus pensamentos, vem do <i>Teeteto</i> (148e–151d), diálogo tardio de Platão; por isso é mais provável que seja uma imagem platônica do que uma autodescrição histórica." },
-            { termo: "Aporia", texto: "Impasse em que o interlocutor reconhece não saber; ponto de partida e, muitas vezes, de chegada dos diálogos." },
+            { termo: "Maiêutica", texto: "A imagem de Sócrates como parteira de ideias, que ajuda os outros a dar à luz seus pensamentos, vem do <i>Teeteto</i> (148e–151d), diálogo frequentemente classificado como tardio ou de transição; por isso é mais provável que seja uma imagem platônica do que uma autodescrição histórica." },
+            { termo: "<i>Aporia</i>", texto: "Impasse em que o interlocutor reconhece não saber; ponto de partida e, muitas vezes, de chegada dos diálogos." },
             { termo: "Intelectualismo moral", texto: "A ideia de que a virtude é conhecimento e de que o erro moral é ignorância." },
             { termo: "Cuidado da alma", texto: "A tarefa de formar o caráter e a razão, que Sócrates põe acima da riqueza, da honra e do poder." }
           ]
@@ -70,10 +79,10 @@
           id: "obras",
           titulo: "Principais obras",
           paragrafos: [
-            "Sócrates não escreveu livro algum, e não se deve atribuir obra alguma a ele. Seu pensamento chegou por meio de outros autores, que o retrataram de modos muito diferentes, o que origina o <b>problema socrático</b>, formulado desde o século XIX (Schleiermacher, 1815): como reconstruir o Sócrates histórico a partir de retratos com propósitos distintos? As principais fontes são:"
+            "Sócrates não escreveu livro algum, e não se deve atribuir obra alguma a ele. Seu pensamento chegou por meio de outros autores, que o retrataram de modos muito diferentes, o que origina o <b>problema socrático</b>, formulado desde o século XIX (Schleiermacher, estudo apresentado em 1815 e publicado em 1818): como reconstruir o Sócrates histórico a partir de retratos com propósitos distintos? As principais fontes são:"
           ],
           itens: [
-            { termo: "Aristófanes, As Nuvens (423 a.C.)", texto: "Comédia que mostra Sócrates como um excêntrico que dirige um “pensatório”, estuda os céus e ensina a vencer discussões injustas. É uma caricatura que mistura filosofia natural e sofística; Platão diz que esse retrato alimentou preconceitos contra Sócrates (<i>Apologia</i> 18b–19d)." },
+            { termo: "Aristófanes, <i>As Nuvens</i> (423 a.C.)", texto: "Comédia que mostra Sócrates como um excêntrico que dirige um “pensatório”, estuda os céus e ensina a vencer discussões injustas. É uma caricatura que mistura filosofia natural e sofística; Platão diz que esse retrato alimentou preconceitos contra Sócrates (<i>Apologia</i> 18b–19d)." },
             { termo: "Xenofonte", texto: "Deixou as <i>Memoráveis</i>, a <i>Apologia</i>, o <i>Banquete</i> e o <i>Econômico</i>. Seu Sócrates é piedoso e prático. Alguns estudiosos o veem como mais fiel; outros o consideram simplificado pelo propósito de defender a memória do mestre." },
             { termo: "Platão", texto: "Escreveu diálogos em que Sócrates é o protagonista. Os chamados diálogos socráticos (<i>Apologia</i>, <i>Críton</i>, <i>Eutífron</i>, <i>Laques</i>, <i>Cármides</i>, <i>Protágoras</i>) são vistos por muitos estudiosos, como Vlastos, como o retrato mais próximo do Sócrates histórico. Charles Kahn lembra, porém, que são obras literárias, e não atas, compostas com liberdade." },
             { termo: "Aristóteles", texto: "Não conheceu Sócrates, mas o menciona como alguém que buscava definições universais e usava argumentos indutivos, sem separar as Formas das coisas (<i>Metafísica</i> I.6 e XIII.4)." }
@@ -83,7 +92,7 @@
           id: "influencia",
           titulo: "Influência e legado",
           paragrafos: [
-            "<b>Sócrates e Platão.</b> Platão foi o discípulo mais influente. Desenvolveu e transformou questões socráticas em sua própria filosofia, e seus diálogos, com Sócrates como personagem central, são a principal via de transmissão do pensamento socrático. É também por isso que se torna difícil separar o que é de um e o que é de outro: essa é a essência do problema socrático (ver <a href=\"platao.html\">Platão</a>).",
+            "<b>Sócrates e Platão.</b> Platão foi o discípulo mais influente. Desenvolveu e transformou questões socráticas em sua própria filosofia, e seus diálogos, com Sócrates como personagem central, são a principal via de transmissão do pensamento socrático. É também por isso que se torna difícil separar o que é de um e o que é de outro: essa é a essência do problema socrático (ver <a href='platao.html'>Platão</a>).",
             "<b>Tradição antiga.</b> Várias escolas helenísticas reivindicaram Sócrates como modelo: os cínicos, por meio de Antístenes, seu discípulo, os <a href='../escolas/estoicismo.html'>estoicos</a>, que o viam como exemplo de sábio, e a Academia cética, que se apoiava em sua profissão de ignorância. Cícero diz que ele fez a filosofia descer do céu para a vida humana.",
             "<b>Repercussão moderna.</b> Sócrates tornou-se símbolo do pensador que prefere a verdade e a consciência à conveniência. Kierkegaard escreveu sobre a ironia socrática (1841); Nietzsche criticou o que chamou de otimismo racionalista socrático em <i>O Nascimento da Tragédia</i>; Hannah Arendt viu em Sócrates o modelo do pensar como diálogo consigo mesmo. O “método socrático” de perguntas inspira práticas de ensino e de psicoterapia, embora esses usos sejam adaptações e nem sempre fiéis ao Sócrates histórico."
           ]
@@ -93,7 +102,7 @@
           titulo: "Críticas e debates",
           paragrafos: [
             "<b>As fontes.</b> A principal discussão é a do problema socrático: quanto das ideias dos diálogos platônicos é de Sócrates? Vlastos propôs separar o “Sócrates dos diálogos iniciais” do Sócrates platônico posterior; Kahn e outros duvidam de que se possa reconstruir o Sócrates histórico com tanta precisão e ressaltam o caráter literário dos textos. Também se discute por que Xenofonte e Platão o descrevem de modos tão diferentes.",
-            "<b>Intelectualismo e método.</b> Aristóteles criticou a ideia de que ninguém age contra o que sabe ser melhor: a experiência da fraqueza da vontade, em que se faz o que se julga pior, parece contradizê-la. Defensores respondem que Sócrates entendia o saber como uma disposição estável, e não como uma opinião do momento. Discute-se também se o elenchus, que expõe contradições, pode estabelecer verdades (o “problema do elenchus”, formulado por Vlastos).",
+            "<b>Intelectualismo e método.</b> Aristóteles criticou a ideia de que ninguém age contra o que sabe ser melhor: a experiência da fraqueza da vontade, em que se faz o que se julga pior, parece contradizê-la. Defensores respondem que Sócrates entendia o saber como uma disposição estável, e não como uma opinião do momento. Discute-se também se o <i>elenchus</i>, que expõe contradições, pode estabelecer verdades (o “problema do <i>elenchus</i>”, formulado por Vlastos).",
             "<b>O julgamento.</b> O processo é lido de modos diferentes. Thomas Brickhouse e Nicholas Smith analisam as acusações de impiedade e de corrupção dos jovens em seu contexto religioso e cívico; I. F. Stone sustentou que a condenação teve forte motivação política, por Sócrates ser crítico da democracia e ligado a figuras odiadas, como Crítias e Alcibíades. A anistia de 403 a.C. impedia processos por atos políticos anteriores, de modo que a acusação formal foi religiosa e moral, embora o contexto político possa ter pesado.",
             "<b>Religião.</b> Discute-se o que era o <i>daimonion</i>, o sinal divino que Sócrates dizia afastá-lo de certos atos, e se sua piedade era convencional, como em Xenofonte, ou crítica das crenças tradicionais, como o julgamento parece supor."
           ]
@@ -108,7 +117,8 @@
         "Kahn, C. <i>Plato and the Socratic Dialogue</i>. Cambridge University Press, 1996.",
         "Brickhouse, T.; Smith, N. <i>Socrates on Trial</i>. Princeton University Press, 1989.",
         "Stone, I. F. <i>The Trial of Socrates</i>. Little, Brown, 1988.",
-        "Morrison, D. (org.). <i>The Cambridge Companion to Socrates</i>. Cambridge University Press, 2011."
+        "Morrison, D. (org.). <i>The Cambridge Companion to Socrates</i>. Cambridge University Press, 2011.",
+        "Schleiermacher, F. <i>Über den Werth des Sokrates als Philosophen</i>. Estudo apresentado em 1815 e publicado em 1818."
       ],
       relacionados: ["filosofo:platao", "escola:estoicismo"]
     },
@@ -117,7 +127,7 @@
       nome: "Platão",
       periodo: "c. 428/427–348/347 a.C.",
       local: "Atenas",
-      resumo: "Discípulo de Sócrates e fundador da Academia, escreveu diálogos sobre conhecimento, justiça e política, como a República, nos quais Sócrates costuma ser o personagem central.",
+      resumo: "Discípulo de Sócrates e fundador da Academia, escreveu diálogos sobre conhecimento, justiça e política, como a <i>República</i>, nos quais Sócrates costuma ser o personagem central.",
       secoes: [
         {
           id: "contexto",
@@ -153,7 +163,7 @@
           itens: [
             { termo: "Forma (Ideia)", texto: "Realidade inteligível e imutável, como o Belo em si, que explica o que há de comum nas coisas belas e é objeto do verdadeiro conhecimento." },
             { termo: "Participação", texto: "Relação pela qual as coisas sensíveis “têm parte” nas Formas. O próprio Platão discute as dificuldades dessa noção no <i>Parmênides</i>." },
-            { termo: "Epistēmē e doxa", texto: "Conhecimento, ligado ao que é, e opinião, ligada ao que muda. A distinção organiza a <i>República</i> e orienta a ideia de educação." },
+            { termo: "<i>Epistēmē</i> e <i>doxa</i>", texto: "Conhecimento, ligado ao que é, e opinião, ligada ao que muda. A distinção organiza a <i>República</i> e orienta a ideia de educação." },
             { termo: "Reminiscência", texto: "Tese de que aprender é recordar o que a alma já contemplou, apresentada no <i>Mênon</i> e no <i>Fédon</i>." },
             { termo: "Dialética", texto: "Investigação por perguntas e respostas, herdada do método de Sócrates, e, nos diálogos da maturidade, caminho do conhecimento das Formas (<i>República</i> VI–VII)." },
             { termo: "Alma tripartida", texto: "Divisão da alma em razão, ânimo e desejo, que serve de modelo para a justiça na cidade." }
@@ -163,22 +173,22 @@
           id: "obras",
           titulo: "Principais obras",
           paragrafos: [
-            "Platão escreveu diálogos, e não tratados. A lista abaixo destaca cinco deles, entre os mais lidos e discutidos."
+            "Platão escreveu diálogos, e não tratados. A lista abaixo traz cinco diálogos em itens próprios e, no último item, quatro diálogos da fase tardia, entre os mais lidos e discutidos."
           ],
           itens: [
-            { termo: "Apologia de Sócrates", texto: "Defesa de Sócrates no julgamento de 399 a.C.: rejeita as acusações, narra a missão que atribui ao oráculo de Delfos e afirma que a vida sem exame não vale a pena ser vivida (38a). É um discurso, e não uma conversa." },
-            { termo: "Mênon", texto: "Pergunta se a virtude pode ser ensinada. Surge o “paradoxo de Mênon” (80d–e: como buscar o que não se conhece?), respondido pela reminiscência, com um escravo que descobre como dobrar a área de um quadrado (82b–85b). O diálogo termina sem resposta firme." },
-            { termo: "Fédon", texto: "No último dia de Sócrates, discutem-se argumentos para a imortalidade da alma, com objeções de Símias e Cebes, e a teoria das Formas como causa. Trata da relação entre alma e corpo e da filosofia como preparação para a morte." },
-            { termo: "Banquete", texto: "Discursos sobre Eros numa festa na casa de Agatão. Sócrates relata a doutrina de Diotima, uma escada do amor que vai de um belo corpo à Beleza em si (210a–212a). Alcibíades interrompe com um elogio de Sócrates." },
-            { termo: "República", texto: "Dez livros: justiça na alma e na cidade (I–IV); filósofos-reis, Formas, linha e caverna (V–VII); regimes políticos degenerados (VIII–IX); crítica à poesia e mito de Er (X). Busca mostrar que a justiça vale por si e beneficia a alma." },
-            { termo: "Parmênides, Sofista, Timeu e Leis", texto: "Pertencem à fase tardia. No <i>Parmênides</i>, Platão discute objeções à própria teoria das Formas, como o argumento do “terceiro homem”; nas <i>Leis</i>, dá mais peso à lei do que ao governante sábio." }
+            { termo: "<i>Apologia de Sócrates</i>", texto: "Defesa de Sócrates no julgamento de 399 a.C.: rejeita as acusações, narra a missão que atribui ao oráculo de Delfos e afirma que a vida sem exame não vale a pena ser vivida (38a). É um discurso, e não uma conversa." },
+            { termo: "<i>Mênon</i>", texto: "Pergunta se a virtude pode ser ensinada. Surge o “paradoxo de Mênon” (80d–e: como buscar o que não se conhece?), respondido pela reminiscência, com um escravo que descobre como dobrar a área de um quadrado (82b–85b). O diálogo termina sem resposta firme." },
+            { termo: "<i>Fédon</i>", texto: "No último dia de Sócrates, discutem-se argumentos para a imortalidade da alma, com objeções de Símias e Cebes, e a teoria das Formas como causa. Trata da relação entre alma e corpo e da filosofia como preparação para a morte." },
+            { termo: "<i>Banquete</i>", texto: "Discursos sobre Eros numa festa na casa de Agatão. Sócrates relata a doutrina de Diotima, uma escada do amor que vai de um belo corpo à Beleza em si (210a–212a). Alcibíades interrompe com um elogio de Sócrates." },
+            { termo: "<i>República</i>", texto: "Dez livros: justiça na alma e na cidade (I–IV); filósofos-reis, Formas, linha e caverna (V–VII); regimes políticos degenerados (VIII–IX); crítica à poesia e mito de Er (X). Busca mostrar que a justiça vale por si e beneficia a alma." },
+            { termo: "<i>Parmênides</i>, <i>Sofista</i>, <i>Timeu</i> e <i>Leis</i>", texto: "Pertencem à fase tardia. No <i>Parmênides</i>, Platão discute objeções à própria teoria das Formas, como o argumento do “terceiro homem”; nas <i>Leis</i>, dá mais peso à lei do que ao governante sábio." }
           ]
         },
         {
           id: "influencia",
           titulo: "Influência e legado",
           paragrafos: [
-            "<b>Sócrates e Platão.</b> Platão foi discípulo de Sócrates, e a influência é visível na forma e nos temas: os diálogos, com Sócrates como personagem central, buscam definições de virtudes e examinam crenças por perguntas e respostas. Por isso são a principal via de transmissão do pensamento socrático. Mas Platão não é um mero registrador: é amplamente aceito que ele reelaborou e ampliou o que recebeu, e os estudiosos discutem até onde o Sócrates dos diálogos corresponde ao histórico (ver <a href=\"socrates.html\">Sócrates</a>).",
+            "<b>Sócrates e Platão.</b> Platão foi discípulo de Sócrates, e a influência é visível na forma e nos temas: os diálogos, com Sócrates como personagem central, buscam definições de virtudes e examinam crenças por perguntas e respostas. Por isso são a principal via de transmissão do pensamento socrático. Mas Platão não é um mero registrador: é amplamente aceito que ele reelaborou e ampliou o que recebeu, e os estudiosos discutem até onde o Sócrates dos diálogos corresponde ao histórico (ver <a href='socrates.html'>Sócrates</a>).",
             "<b>A tradição platônica.</b> A Academia durou séculos. O <a href='../escolas/platonismo.html'><b>platonismo</b></a> inclui o platonismo antigo, a fase cética da Academia e o neoplatonismo (Plotino, século III d.C.). Aristóteles, que estudou vinte anos na Academia, desenvolveu uma filosofia própria, em parte crítica a Platão. A influência platônica chegou ao pensamento cristão e ao islâmico, e é um fio importante na história da filosofia ocidental."
           ]
         },
@@ -193,7 +203,7 @@
         }
       ],
       referencias: [
-        "Platão. <i>Apologia de Sócrates</i>, <i>Mênon</i>, <i>Fédon</i>, <i>Banquete</i>, <i>República</i>, <i>Parmênides</i>, <i>Leis</i>; <i>Carta VII</i> (autenticidade discutida). Passagens indicadas pela numeração de Stephanus.",
+        "Platão. <i>Apologia de Sócrates</i>, <i>Mênon</i>, <i>Fédon</i>, <i>Banquete</i>, <i>República</i>, <i>Parmênides</i>, <i>Sofista</i>, <i>Timeu</i>, <i>Leis</i>; <i>Carta VII</i> (autenticidade discutida). Passagens indicadas pela numeração de Stephanus.",
         "Aristóteles. <i>Metafísica</i>, I.9; <i>Ética a Nicômaco</i>, I.6.",
         "Diógenes Laércio. <i>Vidas e Doutrinas dos Filósofos Ilustres</i>, livro III.",
         "Vlastos, G. “The Third Man Argument in the Parmenides”. <i>Philosophical Review</i> 63, 1954.",
@@ -202,7 +212,7 @@
         "Kahn, C. <i>Plato and the Socratic Dialogue</i>. Cambridge University Press, 1996.",
         "Popper, K. <i>The Open Society and Its Enemies</i>, vol. 1, 1945."
       ],
-      relacionados: ["filosofo:socrates", "escola:platonismo"]
+      relacionados: ["filosofo:socrates", "escola:platonismo", "obra:republica"]
     }
   ];
 })((window.PalasAtena = window.PalasAtena || {}));
