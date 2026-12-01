@@ -1,0 +1,362 @@
+/* pages.css — estilos específicos de página: início, catálogo e artigo. */
+
+/* Cabeçalho de página (catálogo) e abertura da página inicial */
+.page-header { margin-bottom: var(--space-5); }
+.page-header p { max-width: 42rem; margin: var(--space-2) 0 0; }
+
+.hero { padding-block: var(--space-4) var(--space-5); border-bottom: 1px solid var(--color-border); }
+.hero__subtitle { margin: 0; color: var(--color-accent-text); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+.hero__tagline { margin: var(--space-2) 0 0; font-style: italic; }
+.hero__text { max-width: 42rem; margin: var(--space-3) 0 0; }
+
+.section { margin-top: var(--space-6); }
+.section__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+.section__intro { max-width: 42rem; margin-bottom: var(--space-3); }
+
+/* Artigo: coluna de leitura estreita e seções numeradas (a numeração segue o padrão editorial de 8 seções) */
+.article { max-width: 46rem; counter-reset: secao; }
+.article__tag { color: var(--color-accent-text); font-size: 0.9rem; font-weight: 600; }
+.article__meta { margin: var(--space-2) 0 0; opacity: 0.85; }
+.article__lead { margin: var(--space-3) 0 0; font-size: 1.15rem; font-style: italic; }
+
+.article__section { margin-top: var(--space-5); }
+
+.article__section h2 {
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.article__section h2::before {
+  counter-increment: secao;
+  content: counter(secao) ". ";
+  color: var(--color-accent-text);
+}
+
+.definition-list { margin: 0; }
+.definition-list__item { margin-bottom: var(--space-3); padding-left: var(--space-3); border-left: 2px solid var(--color-border); }
+.definition-list dt { color: var(--color-heading); font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+.definition-list dd { margin: 0; }
+
+.reference-list { padding-left: 1.25rem; font-size: 0.95rem; }
+.reference-list li { margin-bottom: var(--space-2); }
+.article__note { font-size: 0.95rem; }
+
+/* Ficha da obra: título, autor, datas, período e gênero */
+.metadata {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+.metadata dt { color: var(--color-accent-text); font-size: 0.85rem; font-weight: 600; }
+.metadata dd { margin: 0 0 var(--space-2); }
+.metadata__item:last-child dd { margin-bottom: 0; }
+
+@media (min-width: 40rem) {
+  .metadata__item { display: grid; grid-template-columns: 10rem 1fr; gap: var(--space-3); }
+  .metadata dd { margin: 0 0 var(--space-2); }
+}
+
+/* História da Filosofia: navegação entre períodos, paginação cronológica e linha do tempo */
+.period-nav {
+  margin-block: var(--space-3) var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.period-nav__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: 0.9rem;
+}
+
+.period-nav__label {
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+
+.period-nav__list {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.period-nav__link {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.period-nav__link:hover {
+  border-color: var(--color-accent);
+}
+
+.period-nav__link[aria-current="page"] {
+  border-color: var(--color-accent);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+}
+
+.period-nav__name {
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.period-nav__span {
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+.period-pager {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 36rem) {
+  .period-pager {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.period-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+.period-pager__link:hover {
+  border-color: var(--color-accent);
+}
+
+.period-pager__link--next {
+  text-align: right;
+}
+
+.period-pager__dir {
+  color: var(--color-accent-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.period-pager__title {
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Linha do tempo cronológica */
+.timeline {
+  margin-top: var(--space-3);
+}
+
+.timeline__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.timeline__filter {
+  min-height: 2.5rem;
+  padding: 0.35rem var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.timeline__filter:hover {
+  border-color: var(--color-accent);
+}
+
+.timeline__filter[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.timeline__status {
+  margin-bottom: var(--space-3);
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+.timeline__list {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 var(--space-4);
+  list-style: none;
+  border-left: 2px solid var(--color-border);
+}
+
+.timeline__item {
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+.timeline__item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-4) - 0.38rem);
+  top: 0.55rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+  border-radius: 50%;
+}
+
+.timeline__marker {
+  margin-bottom: var(--space-1);
+}
+
+.timeline__date {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  background: var(--color-surface);
+  color: var(--color-accent-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.timeline__card {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.timeline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-size: 0.85rem;
+}
+
+.timeline__period {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.timeline__period:hover {
+  text-decoration: underline;
+}
+
+.timeline__region {
+  opacity: 0.82;
+}
+
+.timeline__period + .timeline__region::before {
+  content: "·";
+  margin-right: var(--space-2);
+}
+
+.timeline__title {
+  margin-bottom: var(--space-1);
+  font-size: 1.2rem;
+}
+
+.timeline__text {
+  margin-bottom: var(--space-2);
+  font-size: 0.97rem;
+}
+
+.timeline__actions {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
+.timeline__link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.timeline__link:hover {
+  text-decoration: underline;
+}
+
+.timeline__chips {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 44rem) {
+  .timeline__list {
+    margin-left: 9.5rem;
+  }
+
+  .timeline__marker {
+    position: absolute;
+    left: calc(-9.5rem - var(--space-4));
+    top: 0.25rem;
+    width: 8.75rem;
+    margin-bottom: 0;
+    text-align: right;
+  }
+}
+
+.timeline--compact .timeline__list {
+  margin-left: 0;
+}
+
+@media (min-width: 44rem) {
+  .timeline--compact .timeline__list {
+    margin-left: 8.5rem;
+  }
+
+  .timeline--compact .timeline__marker {
+    left: calc(-8.5rem - var(--space-4));
+    width: 7.75rem;
+  }
+}
