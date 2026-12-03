@@ -2,6 +2,10 @@
 Enciclopedia de filosofia. 
 Um projeto pessoal para consultas de informações filosóficas.
 
-# Estado
-Ainda em desenvolvimento.
-Apenas um protótipo. 
+# Categorias
+- Filósofos
+- Correntes filosóficas
+- Escolas filosóficas
+- Obras Filosóficas
+- História da Filosofia
+- Tradições filosóficas(em breve) 
